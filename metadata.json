@@ -1,0 +1,5 @@
+{
+  "name": "PPG Inventory Planner",
+  "description": "PPG Inventory Planner - A production and inventory planning tool for PPG materials in PCB manufacturing.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "Lot": {
+      "title": "Production Lot",
+      "description": "A detailed production lot with schedule information.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "lotNumber": { "type": "string" },
+        "model": { "type": "string" },
+        "input": { "type": "string" },
+        "output": { "type": "string" },
+        "pnl": { "type": "number" },
+        "ivh": { "type": "number" },
+        "sto": { "type": "number" },
+        "qty1037": { "type": "number" },
+        "qty1010": { "type": "number" },
+        "start1037": { "type": "string" },
+        "outer1037": { "type": "string" },
+        "end1037": { "type": "string" },
+        "start1010": { "type": "string" },
+        "end1010": { "type": "string" },
+        "customDates": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lotNumber", "model", "input", "output"]
+    },
+    "InventoryItem": {
+      "title": "Inventory Item",
+      "description": "An inventory item with stock and order information.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "spec": { "type": "string" },
+        "direction": { "type": "string" },
+        "construction": { "type": "string" },
+        "material": { "type": "string" },
+        "unit": { "type": "string" },
+        "openingStock": { "type": "number" },
+        "received": { "type": "number" },
+        "issued": { "type": "number" },
+        "stock": { "type": "number" },
+        "safeStock": { "type": "number" },
+        "onOrder": { "type": "number" },
+        "leadTime": { "type": "number" },
+        "orderDate": { "type": "string" },
+        "entryDate": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "stock"]
+    },
+    "Holiday": {
+      "title": "Holiday/Special Event",
+      "description": "A holiday or special work day.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "type": { "type": "string", "enum": ["OFF", "WORK"] },
+        "start": { "type": "string" },
+        "end": { "type": "string" },
+        "desc": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "start", "end"]
+    },
+    "User": {
+      "title": "User Account",
+      "description": "A user account with role-based access control.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "password", "role"]
+    }
+  },
+  "firestore": {
+    "/lots": {
+      "schema": "Lot",
+      "description": "Collection of production lots."
+    },
+    "/inventory": {
+      "schema": "InventoryItem",
+      "description": "Collection of inventory items."
+    },
+    "/holidays": {
+      "schema": "Holiday",
+      "description": "Collection of holidays and special events."
+    },
+    "/users": {
+      "schema": "User",
+      "description": "Collection of user accounts."
+    }
+  }
+}

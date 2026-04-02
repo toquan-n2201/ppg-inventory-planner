@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // (Giữ nguyên như cũ)
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isSuperAdmin() {
+      return isAuthenticated() && 
+             request.auth.token.email == "tquan7064@gmail.com" && 
+             request.auth.token.email_verified == true;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['username', 'password', 'role']) &&
+             data.username is string && data.username.size() > 0 && data.username.size() < 50 &&
+             data.password is string && data.password.size() > 0 &&
+             data.role in ['admin', 'user'];
+    }
+
+    function isValidLot(data) {
+      return data.keys().hasAll(['lotNumber', 'model', 'input', 'output']) &&
+             data.lotNumber is string && data.lotNumber.size() < 100 &&
+             data.model is string && data.model.size() < 200;
+    }
+
+    function isValidInventory(data) {
+      return data.keys().hasAll(['id', 'name', 'stock']) &&
+             data.id is string && data.name is string &&
+             data.stock is number;
+    }
+
+    function isValidHoliday(data) {
+      return data.keys().hasAll(['type', 'start', 'end']) &&
+             data.type in ['OFF', 'WORK'] &&
+             data.start is string && data.end is string;
+    }
+
+    // ===============================================================
+    // Rules - Quyền truy cập
+    // ===============================================================
+
+    match /users/{userId} {
+      // Cho phép đọc để thực hiện kiểm tra đăng nhập tại client
+      allow read: if true;
+      
+      // Cho phép tạo/sửa/xóa tài khoản mà không cần Google Login (theo yêu cầu của người dùng)
+      // Lưu ý: Điều này có thể gây rủi ro bảo mật nếu không được kiểm soát cẩn thận
+      allow create, update: if isValidUser(request.resource.data);
+      allow delete: if true;
+    }
+
+    match /lots/{lotId} {
+      allow read: if true;
+      allow create, update, delete: if true; // Có thể siết chặt hơn nếu cần
+    }
+
+    match /inventory/{invId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    match /holidays/{holidayId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}
